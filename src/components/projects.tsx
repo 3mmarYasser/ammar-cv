@@ -11,14 +11,7 @@ function ProjectCard({ project }: { project: Project }) {
     return (
         <article className="avoid-break flex flex-col rounded-lg border border-line bg-white p-4">
             <div className="flex items-start justify-between gap-3">
-                <h3 className="text-base font-semibold text-ink">
-                    {project.name}
-                    {project.nameArabic && (
-                        <span dir="rtl" lang="ar" className="ms-2 font-normal text-muted">
-                            {project.nameArabic}
-                        </span>
-                    )}
-                </h3>
+                <h3 className="text-base font-semibold text-ink">{project.name}</h3>
                 {project.role && (
                     <span className="shrink-0 rounded-full bg-accent-tint px-2 py-0.5 text-xs font-medium text-accent-strong">
                         {project.role}

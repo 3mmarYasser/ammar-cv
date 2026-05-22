@@ -6,8 +6,6 @@
 
 export interface Project {
     name: string
-    /** Arabic display name, rendered RTL when present. */
-    nameArabic?: string
     description: string
     techStack: string[]
     /** A real https URL shows a "View live" link; "" hides it. */
@@ -172,7 +170,6 @@ export const cvData = {
     projects: [
         {
             name: "Moneeb",
-            nameArabic: "منيب",
             description:
                 "A delegated-Umrah marketplace matching requesters with on-the-ground providers in Mecca — geospatial matching (PostGIS), a background-job pipeline (BullMQ), and real-time order tracking (Socket.io), in a Dockerized pnpm / Turborepo monorepo (NestJS API + Next.js web + React admin).",
             techStack: ["NestJS", "Next.js", "PostgreSQL / PostGIS", "Redis / BullMQ", "Socket.io", "Turborepo"],
@@ -216,7 +213,6 @@ export const cvData = {
         },
         {
             name: "Markaz Falasteen",
-            nameArabic: "مركز فلسطين",
             description:
                 "Multi-tenant management platform for a humanitarian organization, with a Flutter mobile app and a REST API back-end.",
             techStack: ["Flutter", "Dart", "REST API", "Multi-tenant"],
