@@ -194,7 +194,7 @@ export const cvData = {
             name: "Kasir Live",
             description:
                 "Social live-streaming and short-video platform with real-time audience interaction — live broadcasts, voice rooms, challenges, and a gifting/rewards system.",
-            techStack: ["Next.js", "Laravel", "Redux"],
+            techStack: ["Next.js", "Laravel", "Agora (live video)", "WebSockets", "Redis", "FFmpeg"],
             liveUrl: "https://app.kasir.live/en/",
             repoUrl: "",
         },
@@ -202,7 +202,7 @@ export const cvData = {
             name: "iHealth & Wellness",
             description:
                 "Platform for a health-and-wellness foundation — public-facing site and member features with online payments. Contributed as part of the build team.",
-            techStack: ["React", "Stripe"],
+            techStack: ["React", "Material UI", "Stripe", "Node.js / Express"],
             liveUrl: "https://www.ihealthwellness.org/",
             repoUrl: "",
             role: "Contributor",
@@ -211,7 +211,7 @@ export const cvData = {
             name: "Talab Menu",
             description:
                 "Smart restaurant platform: customers scan a QR code to browse the menu, order, and pay at the table, while owners run everything from a central dashboard with kitchen-order routing.",
-            techStack: ["Next.js", "TypeScript"],
+            techStack: ["Next.js", "TypeScript", "Turborepo", "Docker"],
             liveUrl: "https://talabmenu.com",
             repoUrl: "",
         },
@@ -231,7 +231,7 @@ export const cvData = {
             name: "Babylon Gate",
             description:
                 "National-scale payment-gateway platform providing a secure, flexible infrastructure for end-to-end electronic payments — a centralized system companies integrate to accept payments across their sites and apps, with a merchant dashboard.",
-            techStack: ["Next.js", "NestJS", "TypeORM", "PostgreSQL"],
+            techStack: ["Next.js", "NestJS", "TypeORM", "PostgreSQL", "JWT / OAuth", "Swagger"],
             liveUrl: "",
             repoUrl: "",
         },
@@ -248,7 +248,7 @@ export const cvData = {
             nameArabic: "مركز فلسطين",
             description:
                 "Multi-tenant management platform for a humanitarian organization, with a Flutter mobile app and a REST API back-end.",
-            techStack: ["Flutter", "REST API", "Multi-tenant"],
+            techStack: ["Flutter", "Dart", "REST API", "Multi-tenant"],
             liveUrl: "",
             repoUrl: "",
         },
@@ -257,7 +257,7 @@ export const cvData = {
             nameArabic: "منيب",
             description:
                 "A delegated-Umrah marketplace matching requesters with on-the-ground providers in Mecca — geospatial matching (PostGIS), a background-job pipeline (BullMQ), and real-time order tracking (Socket.io), in a Dockerized pnpm / Turborepo monorepo (NestJS API + Next.js web + React admin).",
-            techStack: ["NestJS", "Next.js", "PostgreSQL (PostGIS)", "Redis / BullMQ", "Socket.io"],
+            techStack: ["NestJS", "Next.js", "PostgreSQL / PostGIS", "Redis / BullMQ", "Socket.io", "Turborepo"],
             liveUrl: "",
             repoUrl: "",
         },
