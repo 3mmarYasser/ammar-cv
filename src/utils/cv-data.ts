@@ -29,14 +29,13 @@ export const cvData = {
         portfolio: "ammar-yasseer.com",
     },
 
-    // REVIEW: "large-scale" reflects Ammar's own statement about the work;
-    //         swap in a concrete figure once confirmed.
+    // Provided verbatim by Ammar.
     summary:
-        "Principal Full-Stack Engineer with 6+ years building production SaaS in TypeScript, " +
-        "end to end — from data model and API through UI and deployment. Specializes in NestJS + " +
-        "React / Next.js monorepos (pnpm/Turborepo) on PostgreSQL with real-time features (Socket.io), " +
-        "and has led the build of large-scale platforms: a payment gateway, a live-streaming app, and " +
-        "a delegated-Umrah marketplace. Native Arabic, C2 English.",
+        "Full-Stack Engineer with 6+ years building production SaaS platforms in TypeScript, mainly " +
+        "with NestJS, React/Next.js, PostgreSQL, Redis, Socket.io, and AWS. Experienced owning " +
+        "architecture end to end, from data model and APIs to UI, deployment, testing, and developer " +
+        "standards. Built and led platforms across payments, live streaming, marketplace, health, and " +
+        "multi-tenant SaaS.",
 
     // Short, strong positioning statements (rendered as chips near the top).
     focus: [
