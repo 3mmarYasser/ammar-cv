@@ -1,4 +1,4 @@
-import { ExternalLink, Github } from "lucide-react"
+import { ArrowUpRight, Github } from "lucide-react"
 import { cvData, type Project } from "@/utils/cv-data"
 
 /** A link slot only renders when it holds a real URL — placeholders/empties are hidden. */
@@ -28,32 +28,33 @@ function ProjectCard({ project }: { project: Project }) {
 
             <p className="mt-1.5 grow text-sm leading-relaxed text-body">{project.description}</p>
 
-            <div className="mt-3 flex flex-wrap gap-1.5">
-                {project.techStack.length > 0 ? (
-                    project.techStack.map((tech) => (
+            {project.techStack.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                    {project.techStack.map((tech) => (
                         <span
                             key={tech}
                             className="rounded border border-line bg-canvas px-2 py-0.5 text-xs text-muted"
                         >
                             {tech}
                         </span>
-                    ))
-                ) : (
-                    <span className="text-xs italic text-faint">[confirm stack]</span>
-                )}
-            </div>
+                    ))}
+                </div>
+            )}
 
             {(hasLive || hasRepo) && (
-                <div className="mt-3.5 flex flex-wrap gap-2">
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
                     {hasLive && (
                         <a
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
+                            className="group inline-flex items-center gap-0.5 text-sm font-medium text-accent hover:text-accent-strong"
                         >
-                            <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                            Live
+                            View live
+                            <ArrowUpRight
+                                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                aria-hidden
+                            />
                             <span className="sr-only"> demo of {project.name}</span>
                         </a>
                     )}
@@ -62,7 +63,7 @@ function ProjectCard({ project }: { project: Project }) {
                             href={project.repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-sm font-medium text-body transition-colors hover:border-accent hover:text-accent"
+                            className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-accent"
                         >
                             <Github className="h-3.5 w-3.5" aria-hidden />
                             Code

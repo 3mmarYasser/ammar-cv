@@ -21,7 +21,7 @@ export const cvData = {
     personal: {
         firstName: "AMMAR",
         lastName: "YASSER",
-        title: "Senior Full-Stack Engineer",
+        title: "Principal Full-Stack Engineer",
         email: "ammar.yasseer.mohamed@gmail.com",
         phone: "+201012941239",
         location: "Alexandria, Egypt",
@@ -79,8 +79,7 @@ export const cvData = {
 
     workHistory: [
         {
-            // Demoted from "Principal". REVIEW: confirm "Senior" vs "Tech Lead" fits the actual scope.
-            title: "Senior Full-Stack Engineer",
+            title: "Principal Full-Stack Engineer",
             company: "First Code",
             location: "Remote",
             period: "Jun 2025 – Present",
@@ -98,8 +97,7 @@ export const cvData = {
             ],
         },
         {
-            // Demoted from "Principal".
-            title: "Senior Full-Stack Engineer",
+            title: "Principal Full-Stack Engineer",
             company: "iHealth and Wellness Foundation",
             location: "Remote",
             period: "Feb 2024 – Aug 2025",
@@ -116,8 +114,7 @@ export const cvData = {
             ],
         },
         {
-            // Demoted from "Principal".
-            title: "Senior Full-Stack Engineer",
+            title: "Principal Full-Stack Engineer",
             company: "Freelance (Self-Employed)",
             location: "Remote",
             period: "Jan 2020 – Present",
