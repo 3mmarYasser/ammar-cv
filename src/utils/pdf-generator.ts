@@ -156,7 +156,7 @@ export async function generatePDF() {
 
         doc.setFontSize(8)
         setColor(MUTED)
-        doc.text(job.location, M, y)
+        doc.text(job.engagement ? `${job.location} · ${job.engagement}` : job.location, M, y)
         y += 3.8
 
         doc.setFontSize(8.5)

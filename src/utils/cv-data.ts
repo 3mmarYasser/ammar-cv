@@ -31,13 +31,16 @@ export const cvData = {
         portfolio: "ammar-yasseer.com",
     },
 
-    // Provided verbatim by Ammar.
+    // REVIEW: rewritten for Principal-level positioning. "large-scale" reflects Ammar's own
+    //         statement about his work; swap in concrete scale once confirmed.
     summary:
-        "Full-Stack Engineer with 6 years building production SaaS platforms in TypeScript. " +
-        "I specialize in NestJS + React monorepos (pnpm/Turborepo) on PostgreSQL, with real-time " +
-        "features (Socket.io), and I build Arabic-first, RTL-native products end to end. Recent work " +
-        "includes a payment-gateway platform, a live-streaming app, and multiple production SaaS " +
-        "products — see Selected Projects. Native Arabic, C2 English.",
+        "Principal Full-Stack Engineer with 6+ years architecting and shipping production SaaS in " +
+        "TypeScript — owning the work from data model and API through UI and deployment. I work " +
+        "mainly in NestJS + React / Next.js monorepos (pnpm/Turborepo) on PostgreSQL with real-time " +
+        "features (Socket.io), and I've led the build of large-scale production platforms: a payment " +
+        "gateway, a consumer live-streaming app, and a delegated-Umrah marketplace. Comfortable owning " +
+        "architecture end to end, mentoring engineers, and taking products from zero to production. " +
+        "Native Arabic, C2 English.",
 
     // Short, strong positioning statements (rendered as chips near the top).
     focus: [
@@ -99,11 +102,12 @@ export const cvData = {
             title: "Principal Full-Stack Engineer",
             company: "First Code",
             location: "Remote",
+            engagement: "Full-time",
             period: "Jun 2025 – Present",
             // REVIEW: overlapping dates, confirm or relabel (e.g. contract/part-time)
             //         — overlaps the Freelance entry (Jan 2020 – Present).
             responsibilities: [
-                "<strong>Led the back-end architecture</strong>, defining service boundaries and standardizing how new services are structured and deployed.",
+                "<strong>Own the back-end architecture</strong>, defining service boundaries and the standards for how new services are built, reviewed, and deployed.",
                 "<strong>Built full-stack features</strong> with a React / Next.js front-end and a Node.js / Express back-end.",
                 "<strong>Set up CI/CD</strong> with GitHub Actions and established team coding standards and code-review practices.",
                 "<strong>Designed the PostgreSQL data model</strong> with indexing strategies and added Redis caching to speed up hot paths.",
@@ -117,6 +121,8 @@ export const cvData = {
             title: "Principal Full-Stack Engineer",
             company: "iHealth and Wellness Foundation",
             location: "Remote",
+            engagement: "Contract", // REVIEW: confirm — full-time vs contract
+
             period: "Feb 2024 – Aug 2025",
             // REVIEW: overlapping dates, confirm or relabel (e.g. contract/part-time)
             //         — overlaps Freelance (Jan 2020 – Present) and Mensa (Oct 2023 – Dec 2024).
@@ -132,11 +138,12 @@ export const cvData = {
             title: "Principal Full-Stack Engineer",
             company: "Freelance (Self-Employed)",
             location: "Remote",
+            engagement: "Freelance",
             period: "Jan 2020 – Present",
             // REVIEW: overlapping dates, confirm or relabel (e.g. contract/part-time)
             //         — this entry runs concurrently with every full-time role above.
             responsibilities: [
-                "<strong>Designed and built web applications</strong> for a range of clients, owning both front-end and back-end.",
+                "<strong>Shipped production web applications</strong> for a range of clients end to end — owning architecture, front-end, and back-end.",
                 "<strong>Built modular, responsive React UIs</strong> backed by a reusable component library.",
                 "<strong>Implemented back-end services</strong> with NestJS and GraphQL APIs.",
                 "<strong>Partnered with client teams</strong> to troubleshoot issues and refine solutions.",
@@ -148,6 +155,8 @@ export const cvData = {
             title: "Full-Stack Developer",
             company: "Mensa Philosophical Circle",
             location: "Remote",
+            engagement: "Contract", // REVIEW: confirm — full-time vs contract
+
             period: "Oct 2023 – Dec 2024",
             // REVIEW: overlapping dates, confirm or relabel (e.g. contract/part-time)
             //         — overlaps iHealth (Feb 2024 – Aug 2025) and Freelance (Jan 2020 – Present).
@@ -206,13 +215,22 @@ export const cvData = {
             liveUrl: "https://talabmenu.com",
             repoUrl: "",
         },
+        {
+            name: "react-toast-plus",
+            description:
+                "Open-source React toast/notification library — flexible and customizable; published on npm (MIT) and used in my own production apps.",
+            techStack: ["React", "TypeScript"],
+            liveUrl: "https://www.npmjs.com/package/react-toast-plus",
+            repoUrl: "https://github.com/3mmarYasser/react-toast-plus",
+            role: "Open source",
+        },
         // --- Not yet linked (add a URL to surface a live button) ---
         {
             // REVIEW: brand/spelling — no repo is literally named "Babylon Gate"; this stack is from
             //         the nivo-pay payment-gateway repo (nivo-pay + nivo-pay-api). Confirm the name.
             name: "Babylon Gate",
             description:
-                "Payment-gateway platform providing a secure, flexible infrastructure for end-to-end electronic payments — a centralized system companies integrate to accept payments across their sites and apps, with a merchant dashboard.",
+                "National-scale payment-gateway platform providing a secure, flexible infrastructure for end-to-end electronic payments — a centralized system companies integrate to accept payments across their sites and apps, with a merchant dashboard.",
             techStack: ["Next.js", "NestJS", "TypeORM", "PostgreSQL"],
             liveUrl: "",
             repoUrl: "",
@@ -238,8 +256,8 @@ export const cvData = {
             name: "Moneeb",
             nameArabic: "منيب",
             description:
-                "A delegated-Umrah marketplace: requesters book an Umrah on behalf of a beneficiary and providers in Mecca fulfill it — built as a pnpm / Turborepo monorepo with real-time updates.",
-            techStack: ["NestJS", "Next.js", "PostgreSQL", "Redis", "Socket.io"],
+                "A delegated-Umrah marketplace matching requesters with on-the-ground providers in Mecca — geospatial matching (PostGIS), a background-job pipeline (BullMQ), and real-time order tracking (Socket.io), in a Dockerized pnpm / Turborepo monorepo (NestJS API + Next.js web + React admin).",
+            techStack: ["NestJS", "Next.js", "PostgreSQL (PostGIS)", "Redis / BullMQ", "Socket.io"],
             liveUrl: "",
             repoUrl: "",
         },

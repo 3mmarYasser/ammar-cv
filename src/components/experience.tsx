@@ -14,7 +14,10 @@ export function Experience() {
                         </h3>
                         <p className="shrink-0 text-sm text-muted">{job.period}</p>
                     </div>
-                    <p className="text-xs text-faint">{job.location}</p>
+                    <p className="text-xs text-faint">
+                        {job.location}
+                        {job.engagement ? ` · ${job.engagement}` : ""}
+                    </p>
                     <ul className="mt-2.5 space-y-1.5">
                         {job.responsibilities.map((resp, i) => (
                             <li
