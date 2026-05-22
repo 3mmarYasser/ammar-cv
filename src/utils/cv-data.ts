@@ -19,6 +19,7 @@ export const cvData = {
     personal: {
         firstName: "AMMAR",
         lastName: "YASSER",
+        // Swap to "Senior Full-Stack Engineer" when targeting senior (vs lead/principal) roles.
         title: "Principal Full-Stack Engineer",
         email: "ammar.yasseer.mohamed@gmail.com",
         phone: "+201012941239",
@@ -113,7 +114,7 @@ export const cvData = {
             ],
         },
         {
-            title: "Principal Full-Stack Engineer",
+            title: "Senior Full-Stack Engineer",
             company: "iHealth and Wellness Foundation",
             location: "Remote",
             engagement: "Contract", // REVIEW: confirm — full-time vs contract
@@ -129,7 +130,7 @@ export const cvData = {
             ],
         },
         {
-            title: "Principal Full-Stack Engineer",
+            title: "Senior Full-Stack Engineer",
             company: "Freelance (Self-Employed)",
             location: "Remote",
             engagement: "Freelance",
