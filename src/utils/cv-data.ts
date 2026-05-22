@@ -171,7 +171,7 @@ export const cvData = {
         {
             name: "Moneeb",
             description:
-                "A delegated-Umrah marketplace matching requesters with on-the-ground providers in Mecca — geospatial matching (PostGIS), a background-job pipeline (BullMQ), and real-time order tracking (Socket.io), in a Dockerized pnpm / Turborepo monorepo (NestJS API + Next.js web + React admin).",
+                "A delegated-Umrah marketplace application that matches requesters with on-the-ground providers in Mecca — geospatial matching (PostGIS), a background-job pipeline (BullMQ), and real-time order tracking (Socket.io), in a Dockerized pnpm / Turborepo monorepo (NestJS API + Next.js web + React admin).",
             techStack: ["NestJS", "Next.js", "PostgreSQL / PostGIS", "Redis / BullMQ", "Socket.io", "Turborepo"],
             liveUrl: "",
             repoUrl: "",
