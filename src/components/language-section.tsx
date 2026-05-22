@@ -1,37 +1,27 @@
-import {cvData} from "@/utils/cv-data";
+import { cvData } from "@/utils/cv-data"
 
 export function LanguageSection() {
     return (
-        <div className="space-y-4">
-            {cvData.languages.map((language, index) => (
-                <div key={index}>
-                    {language.name === "Arabic" ? (
-                        <div className="flex items-baseline">
-                            <span className="font-semibold text-gray-800 mr-2">{language.name}</span>
-                            <span className="text-gray-700">{language.level}</span>
-                        </div>
-                    ) : (
-                        <>
-                            <div className="flex justify-between mb-1">
-                                <span className="font-semibold text-gray-800">{language.name}</span>
-                                <span className="text-gray-700">{language.level}</span>
-                            </div>
-                            <div className="flex space-x-1">
-                                {[...Array(5)].map((_, i) => (
-                                    <div
-                                        key={i}
-                                        className={`h-2 ${i < language.proficiency ? "bg-gray-800" : "bg-gray-300"} w-1/5`}
-                                    ></div>
-                                ))}
-                            </div>
-                            <div className="mt-1">
-                                <span className="text-gray-700">{language.display}</span>
-                            </div>
-                        </>
-                    )}
+        <div className="grid gap-5 sm:grid-cols-3">
+            {cvData.languages.map((language) => (
+                <div key={language.name}>
+                    <div className="flex items-baseline justify-between gap-2">
+                        <span className="font-semibold text-ink">{language.name}</span>
+                        <span className="text-sm text-muted">{language.level}</span>
+                    </div>
+                    <div className="mt-2 flex gap-1" aria-hidden>
+                        {[...Array(5)].map((_, i) => (
+                            <span
+                                key={i}
+                                className={`h-1.5 flex-1 rounded-full ${
+                                    i < language.proficiency ? "bg-accent" : "bg-line"
+                                }`}
+                            />
+                        ))}
+                    </div>
+                    <p className="mt-1.5 text-xs text-faint">{language.display}</p>
                 </div>
             ))}
         </div>
     )
 }
-

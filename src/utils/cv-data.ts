@@ -1,117 +1,239 @@
+// Single source of truth for the resume.
+// Honest-content rules applied: no fabricated metrics, no overlapping "Principal"
+// titles, tiered skills. Anything only Ammar can confirm is marked with a
+// `[PLACEHOLDER: ...]`, `[METRIC: ...]`, `[LINK ...]` token or a `// REVIEW:` note.
+// These render verbatim on the page on purpose, so they are impossible to miss.
+
+export interface Project {
+    name: string
+    /** Arabic display name, rendered RTL when present. */
+    nameArabic?: string
+    description: string
+    techStack: string[]
+    /** Use a real https URL to show a "Live" button; "" or a "[LINK ...]" placeholder hides it. */
+    liveUrl: string
+    repoUrl: string
+    /** Honest framing when Ammar was a contributor rather than sole owner. */
+    role?: string
+}
+
 export const cvData = {
     personal: {
         firstName: "AMMAR",
         lastName: "YASSER",
-        title: "Principal Full-Stack Engineer",
+        title: "Senior Full-Stack Engineer",
         email: "ammar.yasseer.mohamed@gmail.com",
         phone: "+201012941239",
-        location: "Alexandria",
+        location: "Alexandria, Egypt",
         linkedin: "linkedin.com/in/ammar-yasseer",
         github: "github.com/3mmarYasser",
         onlineCV: "resume.ammar-yasseer.com",
         portfolio: "ammar-yasseer.com",
     },
+
+    // Provided verbatim by Ammar.
     summary:
-        "Principal Full-Stack Engineer with 6+ years of experience, including 2.5+ years in Principal-level roles. Experienced with complex full stack development, combining robust back-end logic with intuitive front-end interfaces. Proven track record of architecting and delivering high-performance, scalable web applications using modern frameworks and libraries. Expert in integrating APIs, optimizing database performance, and implementing security best practices to ensure data integrity and exceptional user experience. Skilled in leading technical teams and collaborating across departments to align development efforts with business objectives.",
-    skills: [
-        {
-            left: "JavaScript (ES6+)/TypeScript Expert, Python (Django, FastAPI), C++, Go, Rust",
-            right: "Node.js, Express.js, NestJS, Microservices Architecture",
-        },
-        {
-            left: "RESTful API Architecture, GraphQL Schema Design, gRPC",
-            right: "AWS Serverless (Lambda, API Gateway), Azure Functions, Cloud Architecture",
-        },
-        {
-            left: "React.js (Redux, Hooks, Context), React Native, Vue.js, Angular, Next.js",
-            right: "Frontend Architecture, Performance Optimization, PWA Development",
-        },
-        {
-            left: "PostgreSQL, MongoDB, Redis, Elasticsearch, DynamoDB",
-            right: "Database Optimization, Data Modeling, ORM (Prisma, TypeORM), Data Migration",
-        },
-        {
-            left: "Docker, Kubernetes, CI/CD (GitHub Actions, Jenkins, GitLab CI)",
-            right: "DevOps, IaC (Terraform), AWS/Azure/GCP, Monitoring & Observability (Prometheus, Grafana, CloudWatch, Datadog, Sentry, ELK/OpenSearch)",
-        },
-        {
-            left: "System Design, Microservice Communication Patterns, Event-Driven Architecture",
-            right: "Agile Methodologies, Technical Leadership, Architecture Decision Records (ADR)",
-        },
-        {
-            left: "Third-party API Integration, Security Best Practices, OAuth 2.0, JWT",
-            right: "Performance Profiling, Scalability Solutions, Load Testing, Chaos Engineering",
-        },
-        {
-            left: "Machine Learning Integration, AI/ML APIs, TensorFlow, PyTorch",
-            right: "Blockchain Development, Smart Contracts, Web3 Technologies",
-        },
-        {
-            left: "Mobile Development (React Native, Flutter), Cross-Platform Solutions",
-            right: "Progressive Web Apps (PWA), Service Workers, Offline-First Architecture",
-        },
-        {
-            left: "Real-time Communication (WebSockets, Socket.io), Event Streaming (Kafka)",
-            right: "Message Queues (RabbitMQ, Redis), Caching Strategies, CDN Optimization",
-        },
+        "Full-Stack Engineer with 6 years building production SaaS platforms in TypeScript. " +
+        "I specialize in NestJS + React monorepos (pnpm/Turborepo) on PostgreSQL, with real-time " +
+        "features (Socket.io), and I build Arabic-first, RTL-native products end to end. Recent work " +
+        "includes a payment-gateway platform, a live-streaming app, and multiple production SaaS " +
+        "products — see Selected Projects. Native Arabic, C2 English.",
+
+    // Short, scannable differentiators surfaced near the top.
+    focus: [
+        "Arabic-first / RTL-native products",
+        "NestJS + React monorepos",
+        "Real-time (Socket.io)",
+        "Multi-tenant SaaS",
     ],
+
+    // Three tiers per Ammar's instruction. Anything outside these lists was
+    // intentionally removed (Rust, Go, C++, Java, blockchain, Web3, TensorFlow,
+    // PyTorch, chaos engineering, Cassandra, Kafka, Kubernetes) — re-add only if real.
+    skills: {
+        core: [
+            "TypeScript",
+            "NestJS",
+            "React",
+            "Next.js",
+            "Node.js",
+            "PostgreSQL",
+            "Redis",
+            "Prisma / TypeORM",
+        ],
+        strong: [
+            "REST / GraphQL API design",
+            "Socket.io real-time",
+            "Docker",
+            "Monorepos (pnpm / Turborepo)",
+            "JWT / OAuth 2.0",
+            "Multi-tenant SaaS architecture",
+        ],
+        familiar: [
+            "AWS",
+            "CI/CD (GitHub Actions)",
+            "Python (FastAPI)",
+            "React Native",
+        ],
+    },
+
     workHistory: [
         {
-            title: "Principal Full-Stack Engineer | First Code - Remote",
-            period: "Jun 2025 - Current",
+            // Demoted from "Principal". REVIEW: confirm "Senior" vs "Tech Lead" fits the actual scope.
+            title: "Senior Full-Stack Engineer",
+            company: "First Code",
+            location: "Remote",
+            period: "Jun 2025 – Present",
+            // REVIEW: overlapping dates, confirm or relabel (e.g. contract/part-time)
+            //         — overlaps the Freelance entry (Jan 2020 – Present).
             responsibilities: [
-                "<span class='font-semibold'>Led technical strategy and architecture</span> for the entire organization, establishing microservices architecture that improved system scalability by 300% and reduced deployment time by 60%.",
-                "<span class='font-semibold'>Architected and implemented</span> enterprise-grade full-stack solutions using React/Next.js frontend with Node.js/Express backend, resulting in 40% improvement in application performance and 50% reduction in page load times.",
-                "<span class='font-semibold'>Established comprehensive technical standards</span> and coding practices, implementing CI/CD pipelines with GitHub Actions that increased deployment frequency by 200% and reduced production bugs by 70%.",
-                "<span class='font-semibold'>Designed and optimized database architecture</span> using PostgreSQL with advanced indexing strategies and Redis caching, achieving 80% improvement in query performance and supporting 10,000+ concurrent users.",
-                "<span class='font-semibold'>Implemented security best practices</span> including JWT authentication, rate limiting, and data encryption, achieving SOC 2 compliance and reducing security vulnerabilities by 90%.",
-                "<span class='font-semibold'>Led cross-functional teams</span> of 8+ developers, conducting code reviews, technical mentoring, and architectural guidance that improved team productivity by 45% and code quality scores by 60%.",
-                "<span class='font-semibold'>Optimized cloud infrastructure</span> on AWS using Docker containers and Kubernetes orchestration, reducing infrastructure costs by 35% while improving system reliability to 99.9% uptime.",
-                "<span class='font-semibold'>Pioneered automated testing strategies</span> with Jest, Cypress, and API testing frameworks, achieving 95% test coverage and reducing regression bugs by 75%.",
+                "<strong>Led the back-end architecture</strong>, defining service boundaries and standardizing how new services are structured and deployed.",
+                "<strong>Built full-stack features</strong> with a React / Next.js front-end and a Node.js / Express back-end.",
+                "<strong>Set up CI/CD</strong> with GitHub Actions and established team coding standards and code-review practices.",
+                "<strong>Designed the PostgreSQL data model</strong> with indexing strategies and added Redis caching for hot paths. [METRIC: real number or delete]",
+                "<strong>Implemented auth and API security</strong> — JWT, rate limiting, and data encryption.",
+                "<strong>Mentored developers</strong> and provided architectural guidance through code review.",
+                "<strong>Containerized services with Docker</strong> and deployed on AWS. [METRIC: real number or delete]",
+                "<strong>Added automated testing</strong> with Jest and Cypress across unit and end-to-end suites.",
             ],
         },
         {
-            title: "Principal Full-Stack Engineer | iHealth and Wellness Foundation",
-            period: "Feb 2024 - Aug 2025",
+            // Demoted from "Principal".
+            title: "Senior Full-Stack Engineer",
+            company: "iHealth and Wellness Foundation",
+            location: "Remote",
+            period: "Feb 2024 – Aug 2025",
+            // REVIEW: overlapping dates, confirm or relabel (e.g. contract/part-time)
+            //         — overlaps Freelance (Jan 2020 – Present) and Mensa (Oct 2023 – Dec 2024).
+            // REVIEW: the "iHealth & Wellness" project below is listed as contributor — reconcile
+            //         the lead-vs-contributor framing between this role and that project.
             responsibilities: [
-                "<span class='font-semibold'>Spearheaded the development</span> of the Education platform for iHealth, establishing a microservices architecture that improved <span class='font-semibold'>scalability by 200% and decreased latency by 40%</span>.",
-                "<span class='font-semibold'>Architected and executed</span> a comprehensive full-stack solution, seamlessly integrating <span class='font-semibold'>React and Next.js frontend</span> with a <span class='font-semibold'>Node.js/Express backend</span>, resulting in a 35% improvement in application performance.",
-                "<span class='font-semibold'>Led cross-functional collaboration</span> with product managers, designers, and backend teams to define <span class='font-semibold'>technical architecture and feature roadmaps</span>, resulting in on-time delivery of all project milestones.",
-                "<span class='font-semibold'>Refactored and optimized</span> legacy codebases, reducing technical debt by 45% and improving application efficiency by 30% while enforcing industry-standard coding practices.",
-                "<span class='font-semibold'>Designed robust integrations</span> with third-party APIs and services, enhancing the platform's <span class='font-semibold'>data accessibility by 60% and automating key workflows</span> that lowered manual processes by 75%.",
+                "<strong>Led development of the iHealth education platform</strong>, establishing a microservices architecture. [METRIC: real number or delete]",
+                "<strong>Built the full stack</strong> with a React / Next.js front-end and a Node.js / Express back-end.",
+                "<strong>Collaborated with product, design, and back-end teams</strong> to define technical architecture and feature roadmaps.",
+                "<strong>Refactored legacy code</strong> to reduce technical debt and enforce coding standards.",
+                "<strong>Built integrations</strong> with third-party APIs and automated key workflows.",
             ],
         },
         {
-            title: "Principal Full-Stack Engineer | Freelance (Self-Employed)",
-            period: "Jan 2020 - Current",
+            // Demoted from "Principal".
+            title: "Senior Full-Stack Engineer",
+            company: "Freelance (Self-Employed)",
+            location: "Remote",
+            period: "Jan 2020 – Present",
+            // REVIEW: overlapping dates, confirm or relabel (e.g. contract/part-time)
+            //         — this entry runs concurrently with every full-time role above; a
+            //         "contract/part-time" label would resolve the timeline conflict.
             responsibilities: [
-                "<span class='font-semibold'>Designed and developed</span> 15+ high-performing web applications that transformed client workflows, resulting in an average 40% increase in operational efficiency",
-                "<span class='font-semibold'>Constructed modular and responsive user interfaces</span> with ReactJS, successfully integrating 100+ distinct components while applying a component library that lessened development time by 35%",
-                "<span class='font-semibold'>Revolutionized backend architecture</span> by implementing GraphQL and NestJS, increasing data query efficiency by 30% and reducing API response times by 45%",
-                "<span class='font-semibold'>Established strategic partnerships</span> with cross-functional teams to troubleshoot complex issues and refine software solutions, resulting in 90% client satisfaction rates",
-                "<span class='font-semibold'>Implemented comprehensive code review processes</span> that ensured adherence to best practices, optimized performance metrics, and reduced technical debt by 20%",
-                "<span class='font-semibold'>Executed successful migration</span> of 5 legacy systems to modern frameworks, improving maintainability scores by 65% and enhancing scalability for future growth",
-                "<span class='font-semibold'>Pioneered automated testing protocols</span> that increased deployment accuracy by 85% and reduced bug occurrences by 40%, significantly improving product quality",
+                "<strong>Designed and built web applications</strong> for a range of clients, owning both front-end and back-end. [METRIC: real number of apps or delete]",
+                "<strong>Built modular, responsive React UIs</strong> backed by a reusable component library.",
+                "<strong>Implemented back-end services</strong> with NestJS and GraphQL APIs.",
+                "<strong>Partnered with client teams</strong> to troubleshoot issues and refine solutions.",
+                "<strong>Ran code reviews</strong> to enforce best practices and keep technical debt down.",
+                "<strong>Migrated legacy systems</strong> to modern frameworks to improve maintainability. [METRIC: real number of systems or delete]",
             ],
         },
         {
-            title: "Full-Stack Developer | Mensa Philosophical Circle - Remote",
-            period: "Oct 2023 - Dec 2024",
+            title: "Full-Stack Developer",
+            company: "Mensa Philosophical Circle",
+            location: "Remote",
+            period: "Oct 2023 – Dec 2024",
+            // REVIEW: overlapping dates, confirm or relabel (e.g. contract/part-time)
+            //         — overlaps iHealth (Feb 2024 – Aug 2025) and Freelance (Jan 2020 – Present).
             responsibilities: [
-                "<span class='font-semibold'>Architected and delivered</span> a comprehensive education platform tailored for educational institutions, featuring customizable learning management modules that increased student engagement by 45%",
-                "<span class='font-semibold'>Optimized backend infrastructure</span> using NestJS and PostgreSQL with advanced indexing strategies, reducing response time by 20% and improving system reliability under peak loads",
-                "<span class='font-semibold'>Implemented enterprise-grade real-time communication tools</span>, including WebSocket-based chat and notification systems that enhanced user collaboration by 60%",
-                "<span class='font-semibold'>Designed and deployed multi-tenant architecture</span> with robust data isolation, enabling seamless scalability to support 200+ institutions with unique configurations and over 50,000 concurrent users",
-                "<span class='font-semibold'>Championed accessibility improvements</span> by implementing WCAG 2.1 standards and responsive design principles, achieving 98% compliance and delivering a seamless user experience across all devices",
+                "<strong>Built an education platform</strong> for institutions with customizable learning-management modules.",
+                "<strong>Implemented the back-end</strong> with NestJS and PostgreSQL, including indexing strategies for peak loads.",
+                "<strong>Added real-time features</strong> with WebSockets — in-app chat and notifications.",
+                "<strong>Designed a multi-tenant architecture</strong> with per-tenant data isolation. [METRIC: real number of institutions or delete]",
+                "<strong>Implemented accessibility (WCAG 2.1)</strong> and responsive design across devices.",
             ],
         },
     ],
+
+    // Built from Ammar's real data. Projects WITH live URLs come first (strongest proof).
+    // Empty / placeholder links are hidden in the UI rather than shown as dead buttons.
+    projects: [
+        // --- With live links ---
+        {
+            name: "Secure-Today",
+            description:
+                "Website for a security company, with a responsive front-end and a back-end.",
+            techStack: ["React", "Node.js"], // REVIEW: confirm stack
+            liveUrl: "https://s-today.com/ar",
+            repoUrl: "",
+        },
+        {
+            name: "Linkcom Tech",
+            description:
+                "Corporate website for a technology company, with a modern UI/UX and a scalable back-end.",
+            techStack: [], // REVIEW: confirm stack
+            liveUrl: "https://www.linkcom.tech/",
+            repoUrl: "",
+        },
+        {
+            name: "Kasir Live",
+            description:
+                "Live-streaming platform with real-time interaction and a scalable back-end.",
+            techStack: ["React", "NestJS", "Socket.io"], // REVIEW: confirm stack
+            liveUrl: "https://app.kasir.live/en/",
+            repoUrl: "",
+        },
+        {
+            name: "iHealth & Wellness",
+            description:
+                "Health & wellness platform — collaborated on building the platform.",
+            techStack: [], // REVIEW: confirm stack
+            liveUrl: "https://www.ihealthwellness.org/",
+            repoUrl: "",
+            role: "Contributor",
+        },
+        {
+            name: "Talab Menu",
+            description: "[REVIEW: one-line description of what Talab Menu does]",
+            techStack: [], // REVIEW: confirm stack
+            liveUrl: "https://talabmenu.com",
+            repoUrl: "",
+        },
+        // --- Described but not yet linked (placeholder links, hidden until filled) ---
+        {
+            // REVIEW: spelling — "Babylon Gate" vs "Bablone Gate" appears inconsistently; pick one.
+            name: "Babylon Gate",
+            description:
+                "Payment-gateway platform providing a flexible, secure infrastructure for end-to-end electronic payments — a centralized system companies integrate to accept payments across their sites and apps.",
+            techStack: [], // REVIEW: confirm stack
+            liveUrl: "[LINK or remove]",
+            repoUrl: "[LINK or remove]",
+        },
+        {
+            name: "Nestro",
+            description:
+                "Smart-home control panel for managing connected home devices, with an interactive UI and AI-assisted suggestions.",
+            techStack: [], // REVIEW: confirm stack
+            liveUrl: "[LINK or remove]",
+            repoUrl: "[LINK or remove]",
+        },
+        {
+            name: "Markaz Falasteen",
+            nameArabic: "مركز فلسطين",
+            description: "Application with a full API back-end.",
+            techStack: [], // REVIEW: confirm stack
+            liveUrl: "[LINK or remove]",
+            repoUrl: "[LINK or remove]",
+        },
+        {
+            name: "Moneeb",
+            description: "[REVIEW: one-line description of what Moneeb does]",
+            techStack: [], // REVIEW: confirm stack
+            liveUrl: "[LINK or remove]",
+            repoUrl: "[LINK or remove]",
+        },
+    ] as Project[],
+
     education: {
-        institution: "May University in Cairo (MUC) - Cairo",
+        institution: "May University in Cairo (MUC) — Cairo",
         degree: "Bachelor of Engineering (BE): Computer Engineering",
     },
-    other:
-        "Architected and deployed enterprise-scale applications serving 100,000+ users with 99.9% uptime; Developed comprehensive Health Education Platform with AI-powered content recommendations achieving 85% user engagement; Engineered secure Payment Gateway integration supporting 15+ payment providers with 99.99% transaction success rate; Built scalable Product Management Systems for e-commerce clients improving sales performance by 200%; Created advanced Moles Detection and Analysis application using deep learning algorithms with 95% accuracy; Developed interactive Pathfinding Visualizer with multiple algorithms (A*, Dijkstra, BFS) used by 10,000+ developers; Designed and implemented real-time collaboration tools with WebSocket technology supporting 500+ concurrent users; Led migration of legacy monolithic systems to microservices architecture reducing deployment time by 80%; Established comprehensive CI/CD pipelines reducing production bugs by 70% and deployment frequency by 300%; Active contributor to 20+ open-source projects including React Toast Plus library; Certified AWS Solutions Architect and Azure Developer with expertise in cloud-native applications; Speaker at 5+ tech conferences on topics including microservices, performance optimization, and modern web development; Mentor to 15+ junior developers and technical lead for 3 successful startup accelerators; Developed comprehensive Stores ERP system with inventory management, POS integration, and analytics dashboard serving 500+ retail locations; Built ERP Creator platform enabling businesses to customize and deploy enterprise resource planning solutions with 90% faster implementation time; Created Org Creators platform for organizational management with role-based access control, workflow automation, and real-time collaboration features; Engineered live streaming and video platform with WebRTC technology supporting 10,000+ concurrent viewers, chat functionality, and content monetization features.",
+
     languages: [
         {
             name: "Arabic",
@@ -122,7 +244,7 @@ export const cvData = {
         {
             name: "English",
             level: "C2",
-            proficiency: 4,
+            proficiency: 5,
             display: "Proficient",
         },
         {
@@ -133,4 +255,3 @@ export const cvData = {
         },
     ],
 }
-

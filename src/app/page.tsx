@@ -1,123 +1,106 @@
-"use client"
-
-import { Timeline } from "@/components/timeline"
-import { SkillGrid } from "@/components/skill-grid"
+import { Mail, Phone, MapPin, Github, Linkedin, Globe } from "lucide-react"
+import { Toolbar } from "@/components/toolbar"
+import { Section } from "@/components/section"
+import { SkillTiers } from "@/components/skill-tiers"
+import { Experience } from "@/components/experience"
+import { Projects } from "@/components/projects"
 import { LanguageSection } from "@/components/language-section"
-import { DownloadButton } from "@/components/download-button"
-import {cvData} from "@/utils/cv-data";
+import { cvData } from "@/utils/cv-data"
+
+const { personal, summary, focus, education } = cvData
 
 export default function Resume() {
-  return (
-      <main className="min-h-screen bg-gray-50">
-        <div className="fixed top-4 right-4 z-50 print:hidden">
-          <DownloadButton />
-        </div>
+    return (
+        <main className="min-h-screen px-4 py-8 sm:py-10">
+            <Toolbar />
 
-        <div className="max-w-[21cm] mx-auto p-8 md:p-[1.5cm] my-8 bg-white shadow-md print:p-[1cm] print:shadow-none print:my-0 print:max-w-none">
-          <header className="mb-8 avoid-break">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-800 tracking-tight">
-              {cvData.personal.firstName}
-              <br />
-              {cvData.personal.lastName}
-            </h1>
-            <h2 className="text-xl text-gray-600 mt-2">{cvData.personal.title}</h2>
-            <div className="mt-2 text-gray-600">
-              <p>
-                <a href={`mailto:${cvData.personal.email}`} className="hover:underline print:text-gray-800">
-                  {cvData.personal.email}
-                </a>{" "}
-                |{" "}
-                <a href={`tel:${cvData.personal.phone}`} className="hover:underline print:text-gray-800">
-                  {cvData.personal.phone}
-                </a>
-              </p>
-              <p>{cvData.personal.location}</p>
-              <p>
-                <span className="font-semibold">WWW:</span>{" "}
-                <a
-                    href={`https://${cvData.personal.linkedin}`}
-                    className="text-blue-600 hover:underline print:text-gray-800"
-                >
-                  {cvData.personal.linkedin}
-                </a>
-              </p>
-              <p>
-                <span className="font-semibold">WWW:</span>{" "}
-                <a
-                    href={`https://${cvData.personal.github}`}
-                    className="text-blue-600 hover:underline print:text-gray-800"
-                >
-                  {cvData.personal.github}
-                </a>
-              </p>
-              <p>
-                <span className="font-semibold">Portfolio:</span>{" "}
-                <a
-                    href={`https://${cvData.personal.portfolio}`}
-                    className="text-blue-600 hover:underline print:text-gray-800"
-                >
-                  {cvData.personal.portfolio}
-                </a>
-              </p>
-            </div>
-          </header>
+            <article className="resume-sheet mx-auto max-w-3xl rounded-xl border border-line bg-paper p-7 shadow-sm sm:p-10">
+                {/* Header */}
+                <header className="avoid-break border-b border-line pb-6">
+                    <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                        {personal.firstName} {personal.lastName}
+                    </h1>
+                    <p className="mt-1 text-lg font-medium text-accent">{personal.title}</p>
 
-          <section className="mb-8 avoid-break">
-            <Timeline title="PERSONAL SUMMARY">
-              <p className="text-gray-700">{cvData.summary}</p>
-            </Timeline>
-          </section>
-
-          <section className="mb-8 avoid-break">
-            <Timeline title="SKILLS">
-              <SkillGrid />
-            </Timeline>
-          </section>
-
-          <section className="mb-8">
-            <Timeline title="WORK HISTORY">
-              {cvData.workHistory.map((job, index) => (
-                  <div key={index} className={`mb-6 avoid-break ${index === 1 ? "page-break-before" : ""}`}>
-                    <div className="flex flex-col md:flex-row md:justify-between mb-2">
-                      <h3 className="text-lg font-semibold">{job.title}</h3>
-                      <span className="text-gray-600">{job.period}</span>
-                    </div>
-                    <ul className="list-disc pl-5 space-y-1.5 text-gray-700">
-                      {job.responsibilities.map((resp, respIndex) => (
-                          <li key={respIndex} dangerouslySetInnerHTML={{ __html: resp }} />
-                      ))}
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                        {focus.map((item) => (
+                            <li
+                                key={item}
+                                className="rounded-full bg-accent-tint px-3 py-1 text-xs font-medium text-accent-strong"
+                            >
+                                {item}
+                            </li>
+                        ))}
                     </ul>
-                  </div>
-              ))}
-            </Timeline>
-          </section>
 
-          <section className="mb-8 avoid-break">
-            <Timeline title="EDUCATION">
-              <div className="flex flex-col md:flex-row md:justify-between mb-2">
-                <div>
-                  <h3 className="text-lg font-semibold">{cvData.education.institution}</h3>
-                  <p className="text-gray-700">{cvData.education.degree}</p>
-                </div>
-              </div>
-            </Timeline>
-          </section>
+                    <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+                        <a href={`mailto:${personal.email}`} className="inline-flex items-center gap-1.5 hover:text-accent">
+                            <Mail className="h-4 w-4" aria-hidden />
+                            {personal.email}
+                        </a>
+                        <a href={`tel:${personal.phone}`} className="inline-flex items-center gap-1.5 hover:text-accent">
+                            <Phone className="h-4 w-4" aria-hidden />
+                            {personal.phone}
+                        </a>
+                        <span className="inline-flex items-center gap-1.5">
+                            <MapPin className="h-4 w-4" aria-hidden />
+                            {personal.location}
+                        </span>
+                        <a
+                            href={`https://${personal.github}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 hover:text-accent"
+                        >
+                            <Github className="h-4 w-4" aria-hidden />
+                            {personal.github}
+                        </a>
+                        <a
+                            href={`https://${personal.linkedin}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 hover:text-accent"
+                        >
+                            <Linkedin className="h-4 w-4" aria-hidden />
+                            {personal.linkedin}
+                        </a>
+                        <a
+                            href={`https://${personal.portfolio}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 hover:text-accent"
+                        >
+                            <Globe className="h-4 w-4" aria-hidden />
+                            {personal.portfolio}
+                        </a>
+                    </div>
+                </header>
 
-          <section className="mb-8 avoid-break">
-            <Timeline title="OTHER">
-              <p className="text-gray-700">
-                <span className="font-semibold">Key Projects:</span> {cvData.other}
-              </p>
-            </Timeline>
-          </section>
+                <Section id="summary" title="Summary">
+                    <p className="text-[15px] leading-relaxed text-body">{summary}</p>
+                </Section>
 
-          <section className="mb-8 avoid-break">
-            <Timeline title="LANGUAGES">
-              <LanguageSection />
-            </Timeline>
-          </section>
-        </div>
-      </main>
-  )
+                <Section id="skills" title="Skills">
+                    <SkillTiers />
+                </Section>
+
+                <Section id="experience" title="Experience">
+                    <Experience />
+                </Section>
+
+                <Section id="projects" title="Selected Projects">
+                    <Projects />
+                </Section>
+
+                <Section id="education" title="Education">
+                    <h3 className="text-base font-semibold text-ink">{education.institution}</h3>
+                    <p className="text-sm text-body">{education.degree}</p>
+                </Section>
+
+                <Section id="languages" title="Languages">
+                    <LanguageSection />
+                </Section>
+            </article>
+        </main>
+    )
 }
-
