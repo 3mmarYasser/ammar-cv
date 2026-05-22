@@ -11,7 +11,8 @@
   "dependencies": {
     "@vercel/analytics": "^2.0.0",
     "@vercel/speed-insights": "^2.0.0",
-    "jspdf": "^4.0.0",
+    "geist": "^1.7.1",
+    "jspdf": "^4.2.1",
     "lucide-react": "^0.562.0",
     "next": "^16.1.1",
     "react": "^19.2.3",

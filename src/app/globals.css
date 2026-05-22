@@ -1,72 +1,118 @@
 @import "tailwindcss";
 
+/* ----------------------------------------------------------------------------
+   Design tokens. One subtle accent (teal-700), a slate ink/body/muted scale,
+   and hairline borders. Exposed as Tailwind v4 theme colors so utilities like
+   `text-ink`, `bg-accent-soft`, `border-line` work everywhere.
+---------------------------------------------------------------------------- */
+@theme {
+    --color-ink: #0f172a; /* headings */
+    --color-body: #334155; /* body text */
+    --color-muted: #64748b; /* secondary text */
+    --color-faint: #94a3b8; /* meta / captions */
+    --color-line: #e2e8f0; /* hairlines */
+    --color-paper: #ffffff; /* the resume sheet */
+    --color-canvas: #eef2f6; /* page behind the sheet */
+
+    --color-accent: #0f766e; /* teal-700 */
+    --color-accent-strong: #115e59; /* teal-800, hover */
+    --color-accent-soft: #ccfbf1; /* teal-100, chip bg */
+    --color-accent-tint: #f0fdfa; /* teal-50, faint fills */
+
+    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
 @layer base {
-    :root {
-        --font-geist-sans: var(--font-geist-sans);
-        --font-geist-mono: var(--font-geist-mono);
+    html {
+        scroll-behavior: smooth;
     }
 
     body {
-        background-color: #f5f5f5;
+        background-color: var(--color-canvas);
+        color: var(--color-body);
+        font-family: var(--font-sans);
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Visible, consistent focus ring for keyboard users. */
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+        border-radius: 2px;
     }
 }
 
 @layer utilities {
     .avoid-break {
-        page-break-inside: avoid !important;
-    }
-
-    .page-break-before {
-        page-break-before: always !important;
-    }
-
-    .page-break-after {
-        page-break-after: always !important;
+        break-inside: avoid;
     }
 }
 
+/* ----------------------------------------------------------------------------
+   Print / "Download CV" stylesheet.
+   Goal: clean, recruiter-ready, ATS-parseable (selectable text), 1–2 pages.
+   No chrome, white background, sensible page breaks. Links stay clickable in
+   the saved PDF but never expand to full URLs (labels stay short).
+---------------------------------------------------------------------------- */
 @media print {
     @page {
         size: A4;
-        margin: 0.5cm;
+        margin: 12mm;
     }
 
+    html,
+    body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10.5px;
+        line-height: 1.4;
+    }
+
+    /* Keep the subtle accent in the saved PDF instead of dropping to flat gray. */
     body {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
-        background-color: white !important;
     }
 
-    a {
-        text-decoration: none !important;
-        color: #333 !important;
+    /* Strip on-screen chrome: floating toolbar, etc. */
+    .no-print {
+        display: none !important;
     }
 
+    /* The sheet becomes the page: no shadow, no margin, full width. */
+    .resume-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+        border: 0 !important;
+    }
+
+    /* Don't orphan a heading at the bottom of a page. */
     h1,
     h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        page-break-after: avoid;
-        page-break-inside: avoid;
-    }
-
-    ul,
-    ol,
-    dl {
-        page-break-before: avoid;
-    }
-
-    img,
-    svg {
-        page-break-inside: avoid;
-    }
-
-    p,
-    h2,
     h3 {
+        break-after: avoid;
+    }
+
+    /* Keep logical units (job blocks, project cards, list items) together;
+       tall sections like Experience are still allowed to break across pages. */
+    .avoid-break,
+    li {
+        break-inside: avoid;
+    }
+
+    p {
         orphans: 3;
         widows: 3;
+    }
+
+    /* Anchors: visible but quiet; the href stays clickable in the PDF. */
+    a {
+        text-decoration: none !important;
+        color: #111827 !important;
     }
 }
